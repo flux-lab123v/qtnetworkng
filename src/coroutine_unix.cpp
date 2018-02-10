@@ -61,9 +61,9 @@ void QBaseCoroutinePrivate::run_stub(QBaseCoroutinePrivate *coroutine)
         qWarning() << "coroutine throw a unhandled exception.";
         coroutine->state = QBaseCoroutine::Stopped;
         emit coroutine->q_ptr->finished();
-        throw; // cause undefined behaviors
+//        throw; // cause undefined behaviors
     }
-//    swapcontext(coroutine->context, coroutine->previous->d_ptr->context);
+    swapcontext(coroutine->context, coroutine->previous->d_ptr->context);
 }
 
 
@@ -71,19 +71,15 @@ QBaseCoroutinePrivate::QBaseCoroutinePrivate(QBaseCoroutine *q, QBaseCoroutine *
     :q_ptr(q), previous(previous), stackSize(stackSize), stack(0), state(QBaseCoroutine::Initialized),
       bad(false), exception(0), context(0)
 {
-    if(stackSize)
-    {
+    if(stackSize) {
 //        stack = operator new(stackSize);
         stack = mmap(NULL, this->stackSize, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_GROWSDOWN, -1, 0);
-        if(!stack)
-        {
+        if(!stack) {
             qFatal("QCoroutine can not malloc new memroy.");
             bad = true;
             return;
         }
-    }
-    else
-    {
+    } else {
         stack = 0;
     }
 }
@@ -128,13 +124,11 @@ bool QBaseCoroutinePrivate::yield()
 
     currentCoroutine().set(q);
 
-    if(swapcontext(old->d_func()->context, this->context) < 0)
-    {
+    if(swapcontext(old->d_func()->context, this->context) < 0) {
         qDebug() << "swapcontext() return error: " << errno;
         return false;
     }
-    if(currentCoroutine().get() != old)  // when coroutine finished, swapcontext auto yield to the previous.
-    {
+    if(currentCoroutine().get() != old) { // when coroutine finished, swapcontext auto yield to the previous.
         currentCoroutine().set(old);
     }
     QCoroutineException *e = old->d_ptr->exception;
