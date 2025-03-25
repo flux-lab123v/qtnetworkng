@@ -11,6 +11,16 @@ Source Code
 
 https://github.com/hgoldfish/qtnetworkng/
 
+Language
+--------
+
+Choose a language for document reading
+
+English:https://qtng.org/index.html
+
+中文:https://qtng.org/index.HANS.html
+
+
 Author
 ------
 
@@ -155,7 +165,7 @@ User Guide
    intro
    practices
    references
-   
+   index.HANS
    
 Indices and tables
 ==================
