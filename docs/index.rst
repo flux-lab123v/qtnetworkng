@@ -11,6 +11,16 @@ Source Code
 
 https://github.com/hgoldfish/qtnetworkng/
 
+Language
+--------
+
+Choose a language for document reading
+
+English:https://qtng.org/index.html
+
+中文:https://qtng.org/index.HANS.html
+
+
 Author
 ------
 
@@ -19,7 +29,7 @@ Qize Huang <hgoldfish#gmail.com>
 Feel free to send feedback to me.
 
 A glance at QtNetworkNg
------------------------
+------------------------
 
 QtNetworkNg is a coroutine-based network toolkit, like boost::asio but uses concepts from QtNetwork and gevent of Python. Compare to boost::asio and Qt's QtNetwork, QtNetworkNg has more simpler API. As the name suggests, QtNetworkNg requires Qt5 framework. Here comes a simple example to get web pages.
 
@@ -155,7 +165,7 @@ User Guide
    intro
    practices
    references
-   
+   index.HANS
    
 Indices and tables
 ==================
@@ -163,4 +173,3 @@ Indices and tables
 * :ref:`genindex`
 * :ref:`modindex`
 * :ref:`search`
-
